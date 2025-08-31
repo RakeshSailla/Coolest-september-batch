@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debounce for Beginners</title>
+</head>
+<body>
+
+<input type="text" id="searchInput" placeholder="Type to search..." />
+
+<script>
+    // 1️⃣ This function simulates an API call (like searching a database or an external API)
+    function searchAPI(query) {
+        console.log(`API called with query: "${query}"`);
+    }
+
+    // 2️⃣ This is the debounce function (simple version)
+    function debounce(fn, delay) {
+        let timerId; // This will store the timer ID
+        
+
+        // This function is returned and will be called whenever we type
+        return function(event) {
+            const query = event.target.value; // Get the input value
+            clearTimeout(timerId); // Clear the previous timer
+            timerId = setTimeout(function() {
+                fn(query); // Call the function after the delay
+            }, delay);
+        };
+    }
+
+    // 3️⃣ Create a debounced version of the searchAPI with a delay of 500ms
+    const debouncedSearchAPI = debounce(searchAPI, 500);
+
+    // 4️⃣ Attach the debounced function to the input field
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', debouncedSearchAPI);
+</script>
+
+</body>
+</html>
